@@ -189,29 +189,29 @@ export default function Canvas({ sheets, setSheets, sheetW, sheetH }: CanvasProp
   return (
     <div 
       ref={containerRef}
-      className="flex-1 overflow-y-auto bg-zinc-100 p-8 border-l border-zinc-200 relative" 
+      className="flex-1 overflow-y-auto bg-zinc-100 p-4 md:p-8 border-t md:border-t-0 md:border-l border-zinc-200 relative" 
       onClick={() => setSelectedPartId(null)}
       onDragOver={handleContainerDragOver}
     >
       <div className="max-w-5xl mx-auto pb-32">
-        <div className="mb-8 bg-white p-6 rounded-xl shadow-sm border border-zinc-200 flex justify-between items-center">
+        <div className="mb-6 md:mb-8 bg-white p-4 md:p-6 rounded-xl shadow-sm border border-zinc-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-0">
           <div>
-            <h2 className="text-2xl font-semibold text-zinc-800">
+            <h2 className="text-xl md:text-2xl font-semibold text-zinc-800">
               Optimization Results
             </h2>
-            <p className="text-zinc-500 mt-1">Total Sheets: {sheets.length} <span className="text-xs ml-2">(Drag to move, click to select and rotate)</span></p>
+            <p className="text-sm md:text-base text-zinc-500 mt-1">Total Sheets: {sheets.length} <span className="text-xs ml-0 md:ml-2 block md:inline mt-1 md:mt-0">(Drag to move, click to select and rotate)</span></p>
           </div>
-          <div className="text-right">
-            <div className="text-3xl font-bold text-emerald-600">
+          <div className="text-left md:text-right">
+            <div className="text-2xl md:text-3xl font-bold text-emerald-600">
               {wastePercentage}%
             </div>
-            <div className="text-sm text-zinc-500 uppercase tracking-wider font-medium">
+            <div className="text-xs md:text-sm text-zinc-500 uppercase tracking-wider font-medium">
               Total Wastage
             </div>
           </div>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-8 md:space-y-12">
           {sheets.map((sheet, idx) => {
                     const sheetWaste = (
                       ((sheetW * sheetH - sheet.usedArea) / (sheetW * sheetH)) *
@@ -223,7 +223,7 @@ export default function Canvas({ sheets, setSheets, sheetW, sheetH }: CanvasProp
                     return (
                       <div
                         key={sheet.id}
-                        className="bg-white p-6 rounded-xl shadow-sm border border-zinc-200"
+                        className="bg-white p-4 md:p-6 rounded-xl shadow-sm border border-zinc-200"
                       >
                         <div className="flex justify-between items-center mb-4">
                           <h3 className="text-lg font-medium text-zinc-800">
@@ -308,17 +308,17 @@ export default function Canvas({ sheets, setSheets, sheetW, sheetH }: CanvasProp
                                   <>
                                     <button 
                                       onClick={(e) => handleRotate(e, sheet.id, part.id)}
-                                      className="absolute -top-3 -right-3 bg-white border border-zinc-200 rounded-full p-1 shadow-md hover:bg-zinc-50 text-zinc-700 z-30"
+                                      className="absolute -top-4 -right-4 bg-white border border-zinc-200 rounded-full p-2 shadow-md hover:bg-zinc-50 text-zinc-700 z-30"
                                       title="Rotate"
                                     >
-                                      <RotateCw size={12} />
+                                      <RotateCw size={16} />
                                     </button>
                                     <button 
                                       onClick={(e) => handleRotate(e, sheet.id, part.id)}
-                                      className="absolute -bottom-3 -left-3 bg-white border border-zinc-200 rounded-full p-1 shadow-md hover:bg-zinc-50 text-zinc-700 z-30"
+                                      className="absolute -bottom-4 -left-4 bg-white border border-zinc-200 rounded-full p-2 shadow-md hover:bg-zinc-50 text-zinc-700 z-30"
                                       title="Rotate"
                                     >
-                                      <RotateCw size={12} />
+                                      <RotateCw size={16} />
                                     </button>
                                   </>
                                 )}
