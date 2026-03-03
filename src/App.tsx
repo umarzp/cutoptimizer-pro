@@ -90,10 +90,10 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen w-full bg-zinc-100 font-sans overflow-hidden relative">
+    <div className="flex flex-col md:flex-row h-screen w-full bg-zinc-100 font-sans overflow-hidden relative">
       {isProcessing && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-zinc-900/20 backdrop-blur-sm">
-          <div className="bg-white p-6 rounded-xl shadow-xl w-80">
+          <div className="bg-white p-6 rounded-xl shadow-xl w-80 mx-4">
             <h3 className="text-lg font-medium text-zinc-800 mb-4">{progressText}</h3>
             <div className="w-full bg-zinc-200 rounded-full h-2.5 mb-2 overflow-hidden">
               <div 
@@ -108,7 +108,7 @@ export default function App() {
 
       {errorMsg && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-zinc-900/40 backdrop-blur-sm">
-          <div className="bg-white p-6 rounded-xl shadow-xl max-w-md w-full">
+          <div className="bg-white p-6 rounded-xl shadow-xl max-w-md w-full mx-4">
             <div className="flex items-center gap-3 text-red-600 mb-4">
               <AlertTriangle size={24} />
               <h3 className="text-lg font-semibold text-zinc-900">Processing Error</h3>
@@ -128,7 +128,7 @@ export default function App() {
 
       {showModal && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-zinc-900/40 backdrop-blur-sm">
-          <div className="bg-white p-6 rounded-xl shadow-xl max-w-md w-full">
+          <div className="bg-white p-6 rounded-xl shadow-xl max-w-md w-full mx-4">
             <div className="flex items-center gap-3 text-amber-600 mb-4">
               <AlertTriangle size={24} />
               <h3 className="text-lg font-semibold text-zinc-900">Target Not Possible</h3>

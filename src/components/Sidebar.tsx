@@ -266,26 +266,26 @@ export default function Sidebar({
   };
 
   return (
-    <div className={`${isFullScreen ? 'w-full max-w-5xl mx-auto h-[90vh] my-auto rounded-2xl shadow-2xl border border-zinc-200 flex flex-row overflow-hidden' : 'w-96 flex-shrink-0 flex flex-col h-full border-r border-zinc-200'} bg-white z-10 transition-all duration-500`}>
+    <div className={`${isFullScreen ? 'w-full max-w-5xl mx-auto h-full md:h-[90vh] md:my-auto rounded-none md:rounded-2xl shadow-none md:shadow-2xl border-0 md:border border-zinc-200 flex flex-col md:flex-row overflow-hidden' : 'w-full md:w-96 flex-shrink-0 flex flex-col h-[55vh] md:h-full border-b md:border-b-0 md:border-r border-zinc-200'} bg-white z-10 transition-all duration-500`}>
       {isFullScreen ? (
         // Full Screen Layout
         <>
-          <div className="w-1/2 flex flex-col border-r border-zinc-200 bg-zinc-50/50">
-            <div className="p-8 border-b border-zinc-200 bg-white">
+          <div className="w-full md:w-1/2 flex flex-col border-b md:border-b-0 md:border-r border-zinc-200 bg-zinc-50/50">
+            <div className="p-6 md:p-8 border-b border-zinc-200 bg-white">
               <div className="flex items-center gap-4 mb-3">
                 <div className="bg-indigo-600 p-3 rounded-xl text-white shadow-sm">
                   <LayoutTemplate size={32} />
                 </div>
-                <h1 className="text-4xl font-bold text-zinc-900 tracking-tight">
+                <h1 className="text-3xl md:text-4xl font-bold text-zinc-900 tracking-tight">
                   CutOptimizer
                 </h1>
               </div>
-              <p className="text-lg text-zinc-500">
+              <p className="text-base md:text-lg text-zinc-500">
                 Smart 2D bin packing for sheet materials
               </p>
             </div>
             
-            <div className="flex-1 overflow-y-auto p-8 space-y-10">
+            <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 md:space-y-10">
               {/* Add Custom Part */}
               <section>
                 <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4">
@@ -315,12 +315,12 @@ export default function Sidebar({
                       className="w-full px-4 py-3 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
                     />
                   </div>
-                  <div className="flex gap-4 items-center">
+                  <div className="flex gap-4 items-center flex-wrap md:flex-nowrap">
                     <input
                       type="color"
                       value={color}
                       onChange={(e) => setColor(e.target.value)}
-                      className="w-12 h-12 p-1 bg-white border border-zinc-300 rounded-lg cursor-pointer shadow-sm"
+                      className="w-12 h-12 p-1 bg-white border border-zinc-300 rounded-lg cursor-pointer shadow-sm flex-shrink-0"
                       title="Part Color"
                     />
                     <input
@@ -329,11 +329,11 @@ export default function Sidebar({
                       value={quantity}
                       min="1"
                       onChange={(e) => setQuantity(e.target.value)}
-                      className="w-24 px-4 py-3 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
+                      className="w-24 px-4 py-3 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm flex-shrink-0"
                     />
                     <button
                       onClick={handleAdd}
-                      className="flex-1 flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white py-3 rounded-lg text-sm font-medium transition-colors shadow-sm"
+                      className="flex-1 min-w-[120px] flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white py-3 rounded-lg text-sm font-medium transition-colors shadow-sm"
                     >
                       {editingPartId ? <><Pencil size={18} /> Update Part</> : <><Plus size={18} /> Add Part</>}
                     </button>
@@ -347,7 +347,7 @@ export default function Sidebar({
                           setQuantity("1");
                           setColor(getUniqueColor(parts.map(p => p.color)));
                         }}
-                        className="px-4 py-3 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded-lg text-sm font-medium transition-colors shadow-sm"
+                        className="px-4 py-3 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded-lg text-sm font-medium transition-colors shadow-sm flex-shrink-0"
                       >
                         Cancel
                       </button>
@@ -401,8 +401,8 @@ export default function Sidebar({
             </div>
           </div>
 
-          <div className="w-1/2 flex flex-col bg-white">
-            <div className="flex-1 overflow-y-auto p-8 space-y-10">
+          <div className="w-full md:w-1/2 flex flex-col bg-white">
+            <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 md:space-y-10">
               {/* Parts List */}
               <section>
                 <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4">
@@ -485,8 +485,8 @@ export default function Sidebar({
               )}
             </div>
 
-            <div className="p-8 border-t border-zinc-200 bg-zinc-50">
-              <div className="flex items-center justify-between mb-6">
+            <div className="p-6 md:p-8 border-t border-zinc-200 bg-zinc-50">
+              <div className="flex items-center justify-between mb-4 md:mb-6">
                 <span className="text-base font-medium text-zinc-700">Allow Rotation</span>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input 
@@ -498,7 +498,7 @@ export default function Sidebar({
                   <div className="w-11 h-6 bg-zinc-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
                 </label>
               </div>
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center justify-between mb-4 md:mb-6">
                 <span className="text-base font-medium text-zinc-700">Target Wastage (%)</span>
                 <input 
                   type="number" 
@@ -580,7 +580,7 @@ export default function Sidebar({
       ) : (
         // Sidebar Layout
         <>
-          <div className="p-6 border-b border-zinc-100">
+          <div className="p-4 md:p-6 border-b border-zinc-100">
             <div className="flex items-center gap-3 mb-2">
               <div className="bg-indigo-600 p-2 rounded-lg text-white">
                 <LayoutTemplate size={24} />
@@ -594,7 +594,7 @@ export default function Sidebar({
             </p>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-6 space-y-8">
+          <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 md:space-y-8">
             {/* Recent Works */}
             {savedProjects.length > 0 && (
               <section>
@@ -607,7 +607,7 @@ export default function Sidebar({
                       <div className="text-sm text-zinc-700">
                         {new Date(proj.date).toLocaleDateString()} - {proj.parts.length} parts
                       </div>
-                      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                         <button onClick={() => loadProject(proj)} className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded hover:bg-indigo-200 transition-colors" title="Load">
                           Load
                         </button>
@@ -696,12 +696,12 @@ export default function Sidebar({
                     className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
-                <div className="flex gap-3 items-center">
+                <div className="flex gap-3 items-center flex-wrap md:flex-nowrap">
                   <input
                     type="color"
                     value={color}
                     onChange={(e) => setColor(e.target.value)}
-                    className="w-10 h-10 p-1 bg-white border border-zinc-300 rounded-md cursor-pointer"
+                    className="w-10 h-10 p-1 bg-white border border-zinc-300 rounded-md cursor-pointer flex-shrink-0"
                     title="Part Color"
                   />
                   <input
@@ -710,11 +710,11 @@ export default function Sidebar({
                     value={quantity}
                     min="1"
                     onChange={(e) => setQuantity(e.target.value)}
-                    className="w-20 px-3 py-2 bg-white border border-zinc-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-20 px-3 py-2 bg-white border border-zinc-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 flex-shrink-0"
                   />
                   <button
                     onClick={handleAdd}
-                    className="flex-1 flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white py-2 rounded-md text-sm font-medium transition-colors"
+                    className="flex-1 min-w-[120px] flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white py-2 rounded-md text-sm font-medium transition-colors"
                   >
                     {editingPartId ? <><Pencil size={16} /> Update Part</> : <><Plus size={16} /> Add Part</>}
                   </button>
@@ -728,7 +728,7 @@ export default function Sidebar({
                         setQuantity("1");
                         setColor(getUniqueColor(parts.map(p => p.color)));
                       }}
-                      className="px-3 py-2 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded-md text-sm font-medium transition-colors"
+                      className="px-3 py-2 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 rounded-md text-sm font-medium transition-colors flex-shrink-0"
                     >
                       Cancel
                     </button>
@@ -788,7 +788,7 @@ export default function Sidebar({
             </section>
           </div>
 
-          <div className="p-6 border-t border-zinc-100 bg-zinc-50">
+          <div className="p-4 md:p-6 border-t border-zinc-100 bg-zinc-50">
             <div className="flex items-center justify-between mb-4">
               <span className="text-sm font-medium text-zinc-700">Allow Rotation</span>
               <label className="relative inline-flex items-center cursor-pointer">
