@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { PartInput } from "../lib/optimizer";
-import { Plus, Trash2, Settings2, LayoutTemplate, Save, Clock, Pencil, Copy } from "lucide-react";
+import { Plus, Trash2, Settings2, LayoutTemplate, Save, Clock, Pencil, Copy, ChevronUp, ChevronDown } from "lucide-react";
 
 interface SidebarProps {
   parts: PartInput[];
@@ -94,6 +94,7 @@ export default function Sidebar({
   const [editingPartId, setEditingPartId] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
   const [isEditingTemplates, setIsEditingTemplates] = useState(false);
+  const [isMobileExpanded, setIsMobileExpanded] = useState(false);
 
   const [templates, setTemplates] = useState<Template[]>(() => {
     const saved = localStorage.getItem('cutoptimizer-templates');
@@ -121,6 +122,12 @@ export default function Sidebar({
       }
     }
   }, []);
+
+  useEffect(() => {
+    if (!isFullScreen) {
+      setIsMobileExpanded(false);
+    }
+  }, [isFullScreen]);
 
   useEffect(() => {
     localStorage.setItem('cutoptimizer-templates', JSON.stringify(templates));
@@ -266,7 +273,7 @@ export default function Sidebar({
   };
 
   return (
-    <div className={`${isFullScreen ? 'w-full max-w-5xl mx-auto h-full md:h-[90vh] md:my-auto rounded-none md:rounded-2xl shadow-none md:shadow-2xl border-0 md:border border-zinc-200 flex flex-col md:flex-row overflow-hidden' : 'w-full md:w-96 flex-shrink-0 flex flex-col h-[55vh] md:h-full border-b md:border-b-0 md:border-r border-zinc-200'} bg-white z-10 transition-all duration-500`}>
+    <div className={`${isFullScreen ? 'w-full max-w-5xl mx-auto h-full md:h-[90vh] md:my-auto rounded-none md:rounded-2xl shadow-none md:shadow-2xl border-0 md:border border-zinc-200 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden' : `w-full md:w-96 flex-shrink-0 flex flex-col border-b md:border-b-0 md:border-r border-zinc-200 ${isMobileExpanded ? 'h-[70vh] md:h-full' : 'h-auto md:h-full'}`} bg-white z-10 transition-all duration-500`}>
       {isFullScreen ? (
         // Full Screen Layout
         <>
@@ -285,7 +292,7 @@ export default function Sidebar({
               </p>
             </div>
             
-            <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 md:space-y-10">
+            <div className="flex-none md:flex-1 overflow-y-visible md:overflow-y-auto p-6 md:p-8 space-y-8 md:space-y-10">
               {/* Add Custom Part */}
               <section>
                 <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4">
@@ -402,7 +409,7 @@ export default function Sidebar({
           </div>
 
           <div className="w-full md:w-1/2 flex flex-col bg-white">
-            <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 md:space-y-10">
+            <div className="flex-none md:flex-1 overflow-y-visible md:overflow-y-auto p-6 md:p-8 space-y-8 md:space-y-10">
               {/* Parts List */}
               <section>
                 <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4">
@@ -580,21 +587,32 @@ export default function Sidebar({
       ) : (
         // Sidebar Layout
         <>
-          <div className="p-4 md:p-6 border-b border-zinc-100">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="bg-indigo-600 p-2 rounded-lg text-white">
-                <LayoutTemplate size={24} />
+          <div 
+            className="p-4 md:p-6 border-b border-zinc-100 flex justify-between items-center cursor-pointer md:cursor-default"
+            onClick={() => setIsMobileExpanded(!isMobileExpanded)}
+          >
+            <div>
+              <div className="flex items-center gap-3 mb-1 md:mb-2">
+                <div className="bg-indigo-600 p-2 rounded-lg text-white">
+                  <LayoutTemplate size={24} />
+                </div>
+                <h1 className="text-xl md:text-2xl font-bold text-zinc-900 tracking-tight">
+                  CutOptimizer
+                </h1>
               </div>
-              <h1 className="text-2xl font-bold text-zinc-900 tracking-tight">
-                CutOptimizer
-              </h1>
+              <p className="text-sm text-zinc-500 hidden md:block">
+                Reduce sheet wastage with smart packing.
+              </p>
+              <p className="text-xs text-zinc-500 md:hidden">
+                {parts.length} parts • {targetWastage ? `Target: ${targetWastage}%` : 'Auto'}
+              </p>
             </div>
-            <p className="text-sm text-zinc-500">
-              Reduce sheet wastage with smart packing.
-            </p>
+            <button className="md:hidden p-2 text-zinc-500 hover:bg-zinc-100 rounded-lg">
+              {isMobileExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+            </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 md:space-y-8">
+          <div className={`flex-1 overflow-y-auto p-4 md:p-6 space-y-6 md:space-y-8 ${isMobileExpanded ? 'block' : 'hidden md:block'}`}>
             {/* Recent Works */}
             {savedProjects.length > 0 && (
               <section>
@@ -788,7 +806,7 @@ export default function Sidebar({
             </section>
           </div>
 
-          <div className="p-4 md:p-6 border-t border-zinc-100 bg-zinc-50">
+          <div className={`p-4 md:p-6 border-t border-zinc-100 bg-zinc-50 ${isMobileExpanded ? 'block' : 'hidden md:block'}`}>
             <div className="flex items-center justify-between mb-4">
               <span className="text-sm font-medium text-zinc-700">Allow Rotation</span>
               <label className="relative inline-flex items-center cursor-pointer">
